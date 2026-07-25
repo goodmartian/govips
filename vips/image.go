@@ -693,6 +693,16 @@ func (r *ImageRef) Close() {
 	r.lock.Unlock()
 }
 
+// SetKill sets the libvips kill flag used to stop image evaluation.
+func (r *ImageRef) SetKill(kill bool) {
+	r.lock.Lock()
+	defer r.lock.Unlock()
+
+	if r.image != nil {
+		C.vips_image_set_kill(r.image, toGboolean(kill))
+	}
+}
+
 // Format returns the current format of the vips image.
 func (r *ImageRef) Format() ImageType {
 	return r.format
